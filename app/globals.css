@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Character Selection Screen */
+#characterSelection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#characterSelection h1 {
+    color: #fff;
+    font-size: 3em;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.character-grid {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 250px;
+}
+
+.character-card:hover {
+    transform: scale(1.1);
+    border-color: #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.character-card.selected {
+    transform: scale(1.15);
+    border-color: #00ff00;
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.8);
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.character-card h2 {
+    color: #fff;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.character-card p {
+    color: #ddd;
+    font-size: 1em;
+    margin-bottom: 20px;
+}
+
+.character-preview {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+    overflow: hidden;
+}
+
+.character-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Game UI */
+#gameUI {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-size: 1.5em;
+    z-index: 10;
+    display: none;
+}
+
+#gameUI .stat {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    display: none;
+    z-index: 10;
+}
+
+#finishScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 100;
+    padding-top: 50px;
+    pointer-events: none;
+}
+
+#finishScreen > * {
+    pointer-events: all;
+}
+
+#finishScreen h1 {
+    color: #ffd700;
+    font-size: 4em;
+    margin-bottom: 30px;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.8),
+                 0 4px 8px rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px 40px;
+    border-radius: 20px;
+}
+
+#finishScreen p {
+    color: #fff;
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 30px;
+    border-radius: 15px;
+}
+
+#restartBtn {
+    padding: 15px 40px;
+    font-size: 1.5em;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#restartBtn:hover {
+    background: #764ba2;
+    transform: scale(1.1);
+}
+
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 2em;
+    z-index: 200;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px 50px;
+    border-radius: 20px;
+    border: 3px solid rgba(255, 215, 0, 0.5);
+}
+
+/* Start Game Button */
+#startGameBtn {
+    margin-top: 30px;
+    padding: 15px 60px;
+    font-size: 1.8em;
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    color: white;
+    border: 3px solid #00ff00;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+#startGameBtn:hover {
+    background: linear-gradient(135deg, #00cc00 0%, #009900 100%);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.8);
+}
+
+/* Back to Menu Button */
+.back-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: #ffd700;
+    transform: translateX(-5px);
+}
